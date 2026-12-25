@@ -1,0 +1,275 @@
+/* =========================================================================
+   KEYFRAME ANIMATIONS — CHAPTER 21
+   Floating, shimmer, glow pulses, gentle sway & cinematic transitions.
+   ========================================================================= */
+
+@keyframes floatSlow {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(var(--sticker-rot, 0deg));
+  }
+
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(calc(var(--sticker-rot, 0deg) + 2deg));
+  }
+}
+
+@keyframes floatSway {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(calc(var(--sticker-rot, 0deg) - 2deg));
+  }
+
+  50% {
+    transform: translate3d(6px, -10px, 0) rotate(calc(var(--sticker-rot, 0deg) + 3deg));
+  }
+}
+
+@keyframes floatBob {
+
+  0%,
+  100% {
+    transform: translate3d(0, 2px, 0) rotate(var(--sticker-rot, 0deg)) scale(1);
+  }
+
+  50% {
+    transform: translate3d(0, -11px, 0) rotate(calc(var(--sticker-rot, 0deg) - 2deg)) scale(1.025);
+  }
+}
+
+@keyframes heartLevitate {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotateY(-12deg) rotateX(6deg);
+  }
+
+  50% {
+    transform: translate3d(0, -18px, 0) rotateY(14deg) rotateX(-4deg);
+  }
+}
+
+@keyframes heartBeatSoft {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotateX(72deg) rotateZ(0deg);
+  }
+
+  to {
+    transform: rotateX(72deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotateX(68deg) rotateY(22deg) rotateZ(360deg);
+  }
+
+  to {
+    transform: rotateX(68deg) rotateY(22deg) rotateZ(0deg);
+  }
+}
+
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    background-position: -180% 50%;
+  }
+
+  100% {
+    background-position: 180% 50%;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes giftWobble {
+
+  0%,
+  100% {
+    transform: rotateZ(0deg) translateY(0);
+  }
+
+  20% {
+    transform: rotateZ(-4deg) translateY(-4px);
+  }
+
+  40% {
+    transform: rotateZ(4deg) translateY(-7px);
+  }
+
+  60% {
+    transform: rotateZ(-3deg) translateY(-5px);
+  }
+
+  80% {
+    transform: rotateZ(2deg) translateY(-2px);
+  }
+}
+
+@keyframes eqBar {
+
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollCue {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
+@keyframes stickerPop {
+  0% {
+    transform: rotate(var(--sticker-rot, 0deg)) scale(1);
+  }
+
+  45% {
+    transform: rotate(calc(var(--sticker-rot, 0deg) + 6deg)) scale(1.13);
+  }
+
+  100% {
+    transform: rotate(var(--sticker-rot, 0deg)) scale(1);
+  }
+}
+
+@keyframes numberFloat {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotateY(-8deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotateY(8deg);
+  }
+}
+
+@keyframes loaderFade {
+
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.94);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes twinkleDot {
+
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+/* Sticker animation helper classes */
+.sticker-anim-float {
+  animation: floatSlow var(--sticker-dur, 6s) ease-in-out var(--sticker-delay, 0s) infinite;
+}
+
+.sticker-anim-sway {
+  animation: floatSway var(--sticker-dur, 6.4s) ease-in-out var(--sticker-delay, 0s) infinite;
+}
+
+.sticker-anim-bob {
+  animation: floatBob var(--sticker-dur, 5.4s) ease-in-out var(--sticker-delay, 0s) infinite;
+}
+
+.sticker-anim-none {
+  transform: rotate(var(--sticker-rot, 0deg));
+}
+
+.sticker-popped {
+  animation: stickerPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@keyframes balloonDriftUp {
+  0% {
+    transform: translate3d(0, 112vh, 0) rotate(-3deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--balloon-op, 0.22);
+  }
+  50% {
+    transform: translate3d(18px, 46vh, 0) rotate(3deg);
+  }
+  90% {
+    opacity: var(--balloon-op, 0.22);
+  }
+  100% {
+    transform: translate3d(-12px, -18vh, 0) rotate(-2deg);
+    opacity: 0;
+  }
+}
